@@ -1,0 +1,196 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "margin-top": 4,
+  "margin-bottom": 4,
+  "margin-left": 5,
+  "margin-right": 5,
+  "spacing": 0,
+  "modules-left": [
+    "hyprland/workspaces",
+  ],
+  "modules-center": [
+    "group/clockes",
+  ],
+  "modules-right": [
+    "group/cpus",
+    "group/gpu",
+    "group/memorys",
+    "group/disks",
+    "group/pulseaudios",
+    "group/poweroff"
+  ],
+  // ---------- LEFT ----------
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-click": "activate",
+    "all-outputs": true,
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "urgent": "",
+      "default": ""
+    },
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3,
+      ]
+    }
+  },
+  "custom/terminal": {
+    "format": " ",
+    "on-click": "kitty || alacritty || foot",
+    "tooltip": false
+  },
+  // ---------- CENTER ----------
+  "custom/calendar": {
+    "format": " {}",
+    "exec": "date '+%d %b %Y'",
+    "interval": 30,
+    "tooltip": false,
+    "on-click": "gnome-calendar || true"
+  },
+  "group/clockes": {
+    "orientation": "horizontal",
+    "modules": [
+      "clock",
+      "hyprland/language"
+    ]
+  },
+  "clock": {
+    "format": "{:%I:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "interval": 10
+  },
+  // ---------- RIGHT ----------
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " muted",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol"
+  },
+  "group/pulseaudios": {
+    "orientation": "horizontal",
+    "modules": [
+      "pulseaudio"
+    ]
+  },
+  "custom/weather": {
+    "format": "{}",
+    "exec": "wttrbar --location Home || echo ' 23°C'",
+    "interval": 900,
+    "tooltip": false
+  },
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "wlogout || systemctl poweroff",
+    "tooltip": false
+  },
+  "custom/reboot": {
+    "format": "",
+    "on-click": "wlogout || systemctl reboot",
+    "tooltip": false
+  },
+  "group/poweroff": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/power",
+      "custom/reboot"
+    ]
+  },
+  "group/hardware": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/hardware-wrap",
+      "cpu",
+      "memory",
+      "temperature"
+    ]
+  },
+  "custom/hardware-wrap": {
+    "format": "Hardware",
+    "tooltip-format": "Hardware group"
+  },
+  "cpu": {
+    "format": "{usage}% ",
+    "tooltip": true,
+    "tooltip-format": "Uso de CPU: {usage}%\nNúcleos: {cores}",
+    "interval": 1
+  },
+  "group/cpus": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu"
+    ]
+  },
+  "memory": {
+    "format": "{}% ",
+    "tooltip": true,
+    "tooltip-format": "RAM en uso: {used} / {total} ({percentage}%)",
+    "interval": 3
+  },
+  "group/memorys": {
+    "orientation": "horizontal",
+    "modules": [
+      "memory"
+    ]
+  },
+  "disk": {
+    "format": "{percentage_free}% ",
+    "tooltip": true,
+    "tooltip-format": "Espacio libre: {free} / {total} ({percentage_free}%)"
+  },
+  "group/disks": {
+    "orientation": "horizontal",
+    "modules": [
+      "disk"
+    ]
+  },
+  "group/gpu": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/gpu-temp",
+      "custom/gpu-usage"
+    ]
+  },
+  "custom/gpu-temp": {
+    "format": "{}󰍛",
+    "interval": 5,
+    "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits | awk '{print \"\"$1\"°\"}'",
+  },
+  "custom/gpu-usage": {
+    "format": "{}",
+    "interval": 5,
+    "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | awk '{print \"\"$1\"%\"}'",
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "on-click": "hyprctl switchxkblayout at-translated-set-2-keyboard next",
+    "format-ar": "AR",
+    "format-en": "EN",
+    "format-de": "DE"
+  }
+}

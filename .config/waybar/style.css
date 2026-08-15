@@ -1,0 +1,358 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+/* red-outlined pill on near-black transparent fill, shared by every module */
+#custom-avatar,
+#workspaces,
+#custom-terminal,
+#custom-datetime,
+#pulseaudio,
+#custom-weather,
+#network,
+#battery,
+#custom-power {
+  border-radius: 999px;
+  color: #f2ede6;
+  padding: 0px 14px;
+}
+
+/* ---------- Avatar / profile icon (far left) ---------- */
+#custom-avatar {
+  color: #e0433c;
+  padding: 0px 10px;
+  border-color: rgba(224, 60, 60, 0.85);
+}
+
+/* small workspace-indicator dot under the avatar pill */
+#custom-avatar {
+  background-image: radial-gradient(circle at 50% 100%, rgba(224, 60, 60, 0.9) 1.5px, transparent 1.6px);
+  background-repeat: no-repeat;
+  background-position: bottom center;
+}
+
+/* ---------- Workspaces ---------- */
+#workspaces {
+  padding: 0px 5px;
+  min-height: 10px;
+  margin: 10px 0;
+}
+
+#workspaces button {
+  color: #cfc8c2;
+  outline: none;
+  border: none;
+  min-height: 1px;
+  min-width: 20px;
+  padding: 0;
+  margin: -0px 5px;
+  background-color: rgba(10, 6, 6, 0.9);
+  animation: gradient 1s ease infinite;
+  transition: all 0.5s;
+}
+
+#workspaces button label {
+  font-size: 1px;
+}
+
+#workspaces button.active {
+  color: #ffffff;
+  min-width: 30px;
+  background-size: 400% 400%;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+
+}
+
+
+
+
+#workspaces button:hover {
+  color: #e0433c;
+}
+
+#hardware {
+  background: red;
+}
+
+#custom-hardware-wrap {
+  box-shadow: none;
+
+  text-shadow: none;
+  padding: 0px;
+  border-radius: 5px;
+  margin-top: 3px;
+  margin-bottom: 3px;
+  margin-right: 6px;
+  margin-left: 6px;
+  padding-right: 4px;
+  padding-left: 4px;
+  color: #98C379;
+}
+
+#group-hardware {
+  background: #1e1e2e;
+  border-radius: 12px;
+  padding: 4px 8px;
+  margin: 0 6px;
+}
+
+
+
+/* ---------- Terminal launcher ---------- */
+#custom-terminal {
+  color: #e0433c;
+  padding: 0px 1px;
+}
+
+#custom-terminal:hover {
+  color: #ffffff;
+}
+
+/* ---------- Center: date + time ---------- */
+#custom-datetime {
+  color: #f2ede6;
+}
+
+/* icon glyphs render red; keep body text white via label styling if your
+   waybar build supports it, otherwise the whole pill reads off this color */
+#custom-datetime,
+#pulseaudio,
+#custom-weather,
+#network,
+#battery,
+#custom-power {
+  color: #f2ede6;
+}
+
+/* ---------- Power button, far right ---------- */
+#custom-power {
+  color: #e0433c;
+  padding: 0px 1px;
+}
+
+#custom-power:hover {
+  color: #ffffff;
+
+}
+
+
+
+#clock {
+  color: red;
+  background: #363636;
+  color: white;
+  border-radius: 20px 0 0 20px;
+  font-size: 18px;
+  font-family: "Zenjirou", monospace;
+  background-color: rgba(10, 6, 6, 0.9);
+  padding-left: 20px;
+  padding-right: 4px;
+  /*
+* Created with https://www.css-gradient.com
+* Gradient link: https://www.css-gradient.com/?c1=3e56b4&c2=ffffff&gt=r&gd=dcc
+*/
+
+}
+
+#language {
+
+  background-color: rgba(10, 6, 6, 0.9);
+  border-radius: 0 20px 20px 0;
+  padding-right: 20px;
+  padding-left: 4px;
+  font-size: 18px;
+  font-family: "Zenjirou", monospace;
+}
+
+#clockes {
+  color: white;
+  background: #ff75c3;
+  /* fallback for old browsers */
+  /* Chrome 10-25, Safari 5.1-6 */
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  padding: 3px 3px;
+
+
+}
+
+#cpu {
+  color: red;
+  background: #363636;
+  color: white;
+  border-radius: 20px;
+  min-width: 60px;
+  background-color: rgba(10, 6, 6, 0.9);
+}
+
+#cpus {
+  color: white;
+  background: #ff75c3;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  padding: 3px 3px;
+
+  margin-right: 8px;
+
+}
+
+#memory {
+  background: #363636;
+  color: white;
+  border-radius: 20px;
+  min-width: 70px;
+  background-color: rgba(10, 6, 6, 0.9);
+}
+
+#memorys {
+  background: #ff75c3;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  padding: 3px 3px;
+  margin-right: 8px;
+}
+
+#disk {
+  background: #363636;
+  color: white;
+  border-radius: 20px;
+  min-width: 70px;
+  background-color: rgba(10, 6, 6, 0.9);
+}
+
+#disks {
+  background: #ff75c3;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  margin-right: 8px;
+  padding: 3px 3px;
+}
+
+
+#pulseaudio {
+  background: #363636;
+  color: white;
+  border-radius: 20px;
+  min-width: 30px;
+  background-color: rgba(10, 6, 6, 0.9);
+}
+
+#pulseaudios {
+  background: #ff75c3;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  padding: 3px;
+  margin-right: 8px;
+
+}
+
+#custom-power,
+#custom-reboot {
+  background: #363636;
+  color: white;
+  border-radius: 20px;
+  min-width: 30px;
+  background-color: rgba(10, 6, 6, 0.9);
+  padding: 0 6px;
+  transition: all 400ms;
+}
+
+#custom-reboot {
+  border-right: 1px dotted white;
+
+}
+
+#poweroff {
+
+  background: #ff75c3;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  padding: 3px;
+  margin-right: 8px;
+}
+
+#poweroff:hover #custom-power {
+  border-radius: 0 20px 20px 0;
+}
+
+#poweroff:hover #custom-reboot {
+  border-radius: 20px 0 0 20px;
+}
+
+
+#custom-gpu-temp,
+#custom-gpu-usage {
+  background: #363636;
+  color: white;
+  border-radius: 20px;
+  min-width: 30px;
+  background-color: rgba(10, 6, 6, 0.9);
+  padding: 0 6px;
+  transition: all 400ms;
+}
+
+#custom-gpu-usage {
+  border-right: 1px dotted white;
+}
+
+#gpu {
+  background: #ff75c3;
+  background: linear-gradient(to right, #ef9393, #e17dc2, #998ee0, #43add0, #8bdeda);
+  border-radius: 20px;
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  padding: 3px;
+  margin-right: 8px;
+}
+
+#gpu:hover #custom-gpu-temp {
+  border-radius: 0 20px 20px 0;
+}
+
+#gpu:hover #custom-gpu-usage {
+  border-radius: 20px 0 0 20px;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes widthAnimation {
+  0% {
+    min-width: 20px;
+  }
+
+  100% {
+    min-width: 30px;
+  }
+}
